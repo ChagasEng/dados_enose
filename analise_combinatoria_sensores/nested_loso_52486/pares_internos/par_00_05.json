@@ -1,0 +1,192 @@
+{
+  "vasos_excluidos_do_treino": [
+    "classe_0_vaso_1",
+    "classe_1_vaso_1"
+  ],
+  "n_treino": 43292,
+  "n_teste": 9194,
+  "scores": {
+    "mq/et": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq/rf": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq/tcn": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq/mlp": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 0.9632962766896065,
+        "acerto_vaso": 1
+      }
+    },
+    "mq/knn": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq/ensemble": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq_ambiente/et": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq_ambiente/rf": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq_ambiente/tcn": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq_ambiente/mlp": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 0.9285336156696665,
+        "acerto_vaso": 1
+      }
+    },
+    "mq_ambiente/knn": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "mq_ambiente/ensemble": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      }
+    },
+    "ambiente/et": {
+      "classe_0_vaso_1": {
+        "classe": 0,
+        "leituras": 3527,
+        "acuracia_leitura_no_vaso": 1.0,
+        "acerto_vaso": 1
+      },
+      "classe_1_vaso_1": {
+        "classe": 1,
+        "leituras": 5667,
+        "acuracia_leitura_no_vaso": 0.9294159167107817,
+        "acerto_vaso": 1
+      }
+    }
+  }
+}
