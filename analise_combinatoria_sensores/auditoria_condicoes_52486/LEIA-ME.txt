@@ -1,0 +1,24 @@
+Auditoria da base de 52.486 leituras (31 coletas, dez vasos).
+
+Classe 0 = grupo inoculado; classe 1 = grupo controle.
+Condicao_solo_binaria: 1 = seco, 0 = molhado, conforme regra ja usada.
+O indice do solo e operacional (0 a 1), nao percentual fisico de agua.
+Temperatura e pressao sao as colunas Temp_C e Pres_kPa.
+Nao ha coluna de umidade relativa do ar nesta base.
+
+quatro_grupos_leituras.csv: contagens e erros do ET MQ+ambiente por grupo/solo.
+31_coletas_ambiente_e_erros.csv: medianas por coleta, sem dar peso maior a
+coletas longas. Duas coletas controle do dia 13 tem algumas leituras em
+ambas as condicoes do solo; a coluna predominante define a coleta.
+39_pares_mesmo_dia_e_solo.csv: todas as combinacoes de coletas de grupos
+opostos no mesmo dia e com a mesma condicao predominante. As diferencas
+ambientais usam medianas das coletas. A marca 'proximidade_ilustrativa'
+usa tolerancias arbitrarias de 3 C, 0,05 kPa e 0,05 no indice do solo;
+ela nao define equivalencia cientifica nem representa pareamento causal.
+rejeicao_ilustrativa_070.csv: apenas um exemplo descritivo que rejeita
+leituras quando max(P(classe 0), P(classe 1)) < 0,70, usando probabilidades
+LOSO do ET MQ+ambiente. O limiar foi observado apos o teste, nao calibrado
+em validacao interna. 'Rejeitado' nao significa uma terceira classe ou
+ausencia de rotulo biologico. Nao usar como desempenho validado.
+
+As leituras de uma mesma coleta e de um mesmo vaso sao dependentes.
