@@ -1,0 +1,10 @@
+NORMAL DOBRADA NOS ESCORES LOSO BINARIOS
+
+D_erros = confianca - 0,5; D_acertos = 1 - confianca. Cada D foi ajustado como |N(mu,sigma²)| condicionado a 0 <= D <= 0,5.
+A meia normal anterior e o caso particular mu=0. O ajuste livre permite mu>0.
+
+Para mu=0 sem truncamento: P(D <= z*sigma) = 2*Phi(z)-1. Portanto 70% requer z=1,036; 90% requer z=1,645; 95% requer z=1,960. O z=1,645 para 95% corresponde a P(Z<=z) de uma normal unilateral sem dobrar, nao a massa da dobrada. Neste estudo os quantis exatos usam ainda o truncamento em D=0,5.
+
+As faixas de 70%/95% sao massa dos escores condicionada a acerto ou erro. Nao sao intervalos de confianca da acuracia nem limiares de classificacao. O cruzamento considera as incidencias reais.
+No grafico de cobertura, a curva verde e P(confiança >= x | acerto) e a vermelha e P(confiança <= x | erro). Seu encontro nao e o cruzamento das densidades nem um limiar de decisao.
+Os ajustes sao descritivos sobre as mesmas previsoes LOSO; um limiar operacional deve ser validado por vaso reservado.

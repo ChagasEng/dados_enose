@@ -1,0 +1,14 @@
+% Inserir na Discussão, após interpretar o desempenho do Extra Trees.
+A regra de abstenção reduziu o erro observado entre as decisões emitidas
+ao custo de deixar 18,11\% das leituras sem rótulo. A escolha de 68\%
+representa um compromisso exploratório entre erro e cobertura nesta
+base: em comparação com 66\%, evitou 178 erros adicionais, mas reteve
+2.676 acertos adicionais; em comparação com 70\%, preservou 1.591
+acertos, mas aceitou 157 erros adicionais. Esses números não estabelecem
+um limiar ótimo para uso em novos vasos. Como o corte foi escolhido e
+avaliado nas mesmas previsões e as leituras são repetidas dentro de
+apenas dez vasos, o erro observado de 0,5072\% não constitui garantia
+de desempenho externo. Para uma aplicação operacional, a meta de erro
+e o custo da abstenção devem ser definidos previamente, e a calibração
+e a escolha do limiar devem ocorrer apenas nos vasos de treinamento de
+cada rodada, com avaliação final em vasos não usados nessas escolhas.

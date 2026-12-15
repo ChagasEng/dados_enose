@@ -1,0 +1,77 @@
+% Inserir após "Desempenho por leitura na validação LOSO por vaso" e antes
+% de "Análises exploratórias: sensores MQ, variáveis ambientais e classificadores".
+\subsection{Classificação seletiva baseada nos escores previstos}
+\label{subsec:res_classificacao_seletiva}
+
+A aplicação retrospectiva do corte de 68\% às previsões LOSO do Extra
+Trees com sensores MQ e variáveis ambientais e operacionais produziu
+42.979 decisões em 52.486 leituras, correspondentes a 81,89\% de
+cobertura. Entre as decisões emitidas, 42.761 foram corretas e 218
+incorretas: a taxa de erro condicional foi de 0,5072\% e a acurácia
+condicional de 99,4928\%. As 9.507 leituras restantes ficaram
+indeterminadas. Dessas, 1.729 eram erros da classificação original
+evitados pela abstenção, enquanto 7.778 eram acertos que deixaram de
+receber um rótulo. Assim, a acurácia condicional refere-se apenas às
+leituras aceitas, não às 52.486 leituras da base.
+
+A Tabela~\ref{tab:res_matriz_seletiva_52486} apresenta a saída por grupo
+experimental. Permaneceram 136 leituras de vasos inoculados rotuladas
+como controle e 82 leituras de vasos controle rotuladas como inoculado.
+A saída ``indeterminado'' corresponde à abstenção do classificador e não
+constitui uma terceira classe biológica.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Grupo experimental e decisão emitida pelo Extra Trees no corte
+de 68\%, por leitura da base balanceada.}
+\label{tab:res_matriz_seletiva_52486}
+\begin{tabular}{lrrr}
+\toprule
+Grupo experimental & Inoculado & Controle & Indeterminado \\
+\midrule
+Inoculado (classe 0) & 21.074 & 136 & 5.033 \\
+Controle (classe 1) & 82 & 21.687 & 4.474 \\
+\midrule
+Total & 21.156 & 21.823 & 9.507 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O aumento do limiar reduziu tanto os erros entre decisões emitidas
+quanto a cobertura (Tabela~\ref{tab:res_cortes_seletivos_52486} e
+Figura~\ref{fig:res_erro_cobertura_52486}). No corte de 66\%, o erro
+observado foi de 0,8640\% com cobertura de 87,32\%; em 70\%, foi de
+0,1479\% com cobertura de 78,56\%. O corte de 68\% aproximou a meta
+exploratória de 0,5\%, mas não a atingiu estritamente: seu erro foi de
+0,5072\%. Na mesma amostra, elevar o corte para 68,1\% reduziu o erro
+para 0,4783\%, com cobertura de 81,66\%. Todos esses valores foram
+obtidos nas mesmas previsões usadas para examinar os cortes.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Efeito descritivo do limiar nas 52.486 previsões LOSO. A taxa
+de erro tem como denominador somente as decisões emitidas.}
+\label{tab:res_cortes_seletivos_52486}
+\begin{tabular}{rrrrr}
+\toprule
+Corte & Decisões emitidas & Indeterminadas & Cobertura (\%) & Erro entre decisões (\%) \\
+\midrule
+66\% & 45.833 & 6.653 & 87,32 & 0,8640 \\
+68\% & 42.979 & 9.507 & 81,89 & 0,5072 \\
+68,1\% & 42.861 & 9.625 & 81,66 & 0,4783 \\
+69\% & 42.118 & 10.368 & 80,25 & 0,2897 \\
+70\% & 41.231 & 11.255 & 78,56 & 0,1479 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{analise_combinatoria_sensores/loso_balanceado_52486_solo_binario/analise_probabilidades_068/erro_cobertura_por_limiar.pdf}
+\caption{Erro observado entre decisões emitidas e cobertura por limiar
+do escore máximo do Extra Trees. A linha vertical marca 68\%; a linha
+horizontal marca a meta exploratória de 0,5\% de erro.}
+\label{fig:res_erro_cobertura_52486}
+\end{figure}

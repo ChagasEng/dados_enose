@@ -1,0 +1,22 @@
+DIAGNOSTICO DAS LEITURAS INDETERMINADAS NO LOSO PONDERADO
+
+Base: 55.946 leituras, 31 coletas e 10 vasos. Classe real 0 = grupo
+inoculado; classe real 1 = grupo controle. Solo: 1 = seco, 0 = molhado.
+O grupo inoculado e definido pelo experimento, nao por confirmacao
+nematologica individual. Em cada modelo/cenario, uma leitura fica
+indeterminada quando max(P(0), P(1)) < 0,70.
+
+resumo_por_classe_solo.csv: quantidades e taxas por classe real e solo.
+resumo_por_vaso.csv: quantidades e taxas por vaso biologico.
+resumo_por_coleta.csv: quantidades e taxas por coleta e condicao do solo.
+leituras_indeterminadas_todos_modelos.csv: uma linha para cada combinacao
+modelo/cenario/leitura rejeitada, incluindo sinais e probabilidades.
+concordancia_por_leitura.csv: numero de modelos (0 a 6) que rejeitou cada
+leitura nos cenarios so MQ e MQ + ambiente.
+
+Taxa = indeterminadas / leituras do proprio grupo. Fracao = parcela de
+todas as indeterminadas daquele modelo/cenario que pertence ao grupo.
+Leituras de uma mesma coleta e vaso sao correlacionadas. Este diagnostico
+e descritivo; o limiar foi aplicado apos a avaliacao LOSO e as
+probabilidades nao foram calibradas. 'Indeterminada' nao quer dizer que
+o vaso nao pertence a nenhum dos dois grupos experimentais.

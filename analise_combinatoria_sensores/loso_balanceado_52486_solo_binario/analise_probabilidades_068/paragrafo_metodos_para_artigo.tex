@@ -1,0 +1,14 @@
+% Inserir ao final de "Métricas de avaliação e análise estatística".
+Como análise exploratória de classificação seletiva, aplicou-se um
+limiar às probabilidades previstas pelo Extra Trees com cinco sensores
+MQ, condição binária do solo, temperatura e pressão. Para cada leitura
+do vaso reservado na validação LOSO, definiu-se
+$S=\max\{\widehat P(0),\widehat P(1)\}$. A classe de maior escore foi
+emitida quando $S\geq 0{,}68$; caso contrário, a leitura recebeu a saída
+``indeterminado''. O corte foi escolhido retrospectivamente pela
+proximidade do erro observado entre decisões emitidas à meta exploratória
+de 0,5\%. Foram calculadas a cobertura (decisões emitidas divididas pelo
+total de leituras), a taxa de erro entre decisões emitidas e as contagens
+de acertos e erros tanto aceitos quanto abstidos. Os escores não foram
+calibrados como probabilidades individuais de acerto, e o classificador
+não foi retreinado para essa análise.

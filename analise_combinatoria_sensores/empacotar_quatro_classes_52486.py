@@ -2,6 +2,7 @@
 
 import csv
 import io
+from collections import Counter
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -64,6 +65,16 @@ Classe_binaria_original, alvo novo Classe_4 e rotulo legivel Rotulo_4.
 treino/ e teste/: dez rodadas LOSO. Um vaso em teste e nove em treino;
 NAO e divisao 70/30. Nenhuma leitura, coleta ou vaso aparece nos dois
 conjuntos da mesma rodada. Os .txt sao CSV em UTF-8.
+teste/teste_consolidado_loso_52486.txt: reune uma unica vez as leituras
+de teste das dez rodadas, com a coluna fold. Este arquivo tem as quatro
+classes e foi a unidade de reuniao das previsoes para calcular metricas.
+resumo_dos_folds.csv: mostra quantas leituras de cada classe ha em cada
+arquivo de teste. Um vaso saudavel tem apenas classes 0 e 1; um vaso
+inoculado tem apenas 2 e 3. Por isso, cada teste individual LOSO possui
+duas classes, mas o teste consolidado possui as quatro.
+NAO houve uma particao separada chamada validacao no calculo destes
+resultados. Uma validacao em que cada parte tenha as quatro classes
+exigiria outro desenho de divisao por vasos e novos treinamentos.
 
 As pastas treino/teste contêm apenas identificadores, as oito variaveis
 da configuracao principal e Classe_4. Os identificadores nao devem ser
@@ -104,8 +115,29 @@ As analises seguem exploratorias.
                 if part == "teste":
                     assert count == sum(row[pot_col] == held_out for row in rows)
             print(f"Rodada {fold:02d}: teste={held_out}", flush=True)
+        fold_for_pot = {pot: fold for fold, pot in fold_to_pot.items()}
+        consolidated_name = "teste/teste_consolidado_loso_52486.txt"
+        with archive.open(consolidated_name, "w") as binary:
+            with io.TextIOWrapper(binary, encoding="utf-8", newline="") as target:
+                writer = csv.writer(target)
+                writer.writerow(["fold", *SPLIT_COLUMNS])
+                for row in rows:
+                    writer.writerow([fold_for_pot[row[pot_col]],
+                                     *[row[index] for index in columns]])
+        summary = io.StringIO(newline="")
+        writer = csv.writer(summary)
+        writer.writerow(["fold", "vaso_em_teste", "n_treino", "n_teste",
+                         "teste_classe_0", "teste_classe_1", "teste_classe_2",
+                         "teste_classe_3"])
+        for fold in range(1, 11):
+            held_out = fold_to_pot[fold]
+            counts = Counter(int(row[class_col]) for row in rows if row[pot_col] == held_out)
+            n_test = sum(counts.values())
+            writer.writerow([fold, held_out, 52_486 - n_test, n_test,
+                             *[counts[label] for label in range(4)]])
+        archive.writestr("resumo_dos_folds.csv", summary.getvalue())
     with ZipFile(ARCHIVE) as archive:
-        assert len(archive.namelist()) == 23
+        assert len(archive.namelist()) == 25
         assert archive.testzip() is None
     print("ZIP:", ARCHIVE, "bytes:", ARCHIVE.stat().st_size)
 

@@ -1,0 +1,37 @@
+COMPARACAO DE SEIS CLASSIFICADORES EM QUATRO CLASSES
+
+Base: base_4classes_52486.csv, 52.486 leituras, 31 coletas, dez vasos.
+Classe 0 = saudavel seco; 1 = saudavel molhado;
+2 = inoculado seco; 3 = inoculado molhado.
+
+Validacao: 10 rodadas Leave-One-Group-Out pelo identificador Vaso_id.
+Em cada rodada, um vaso fica em teste e nove em treino. Cada leitura
+aparece uma unica vez como teste. Nao foi usada divisao 70/30.
+
+Cenarios: cinco MQ (MQ2, MQ3, MQ8, MQ135, MQ138) ou os mesmos cinco
+MQ mais Condicao_solo_binaria, Temp_C e Pres_kPa.
+
+Modelos: Extra Trees (900 arvores, min_samples_leaf=10), Random Forest
+(300 arvores, class_weight=balanced), TCN (janelas de 128 leituras,
+passo 64, 60 epocas e quatro saidas), MLP (64/32, padronizacao ajustada
+no treino), k-NN (cinco vizinhos, padronizacao ajustada no treino) e
+ensemble pela media nao ponderada das quatro probabilidades de classe
+dos cinco modelos. Todos sao reajustados por rodada; o ensemble nao e
+treinado separadamente. A TCN reutiliza as janelas por coleta do estudo
+original; as duas coletas com rotulos de solo mistos tem classe
+majoritaria igual a primeira leitura, que e a classe usada nas janelas.
+
+Arquivos:
+tabela_modelos_quatro_classes.csv = metricas agregadas dos 12 cenarios.
+metricas_por_classe_todos_modelos.csv = 48 linhas, quatro por cenario.
+matriz_confusao_*.csv = uma matriz por cenario.
+predicoes_*.csv = probabilidades e classe prevista em cada leitura de teste.
+
+Recall macro = media simples do recall das quatro classes. Em uma
+classificacao multiclasse de rotulo unico, e numericamente igual a
+acuracia balanceada. Acuracia global conta todas as leituras juntas.
+
+A base de 52.486 foi balanceada nos grupos binarios antes do LOSO,
+e a selecao previa de coletas e sensores usou os mesmos dez vasos.
+Interpretar estes resultados como exploratorios. O solo binario revela
+diretamente a componente seca/molhada do alvo quando usado como entrada.

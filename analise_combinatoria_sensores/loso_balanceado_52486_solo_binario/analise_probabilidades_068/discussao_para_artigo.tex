@@ -1,0 +1,107 @@
+\section{Discussion}
+\label{sec:discussao}
+
+Na validação que reservou um vaso por rodada, o \textit{Extra Trees}
+com cinco sensores MQ, condição binária do solo, temperatura e pressão
+apresentou o melhor desempenho por leitura entre os classificadores
+comparados, com acurácia de 96,29\%. As previsões agregadas acertaram
+30 das 31 coletas e os dez vasos analisados. Esses resultados mostram que as
+medições contêm informação associada à atribuição experimental dos
+vasos aos grupos inoculado e controle. Contudo, as leituras sucessivas
+de um mesmo vaso são correlacionadas: o número elevado de registros
+não corresponde ao mesmo número de unidades biológicas independentes.
+O intervalo binomial de 95\% para os dez acertos por vaso, de 69,15\%
+a 100\%, mostra que o desempenho em vasos futuros ainda é incerto.
+
+O contraste entre conjuntos de entradas ajuda a interpretar a origem
+da discriminação. A configuração com sensores MQ e variáveis ambientais
+alcançou 96,29\% de acurácia por leitura, ante 94,41\% com somente MQ e
+87,87\% com somente condição do solo, temperatura e pressão. Há, assim, informação preditiva
+nos sinais MQ além da captada pelo conjunto ambiental neste experimento.
+Ao mesmo tempo, a classificação obtida apenas com as variáveis ambientais
+indica que parte da separação dos grupos pode estar associada ao estado
+do solo ou às condições de aquisição. Como a escolha de entradas e de
+coletas foi exploratória e utilizou os mesmos vasos da avaliação, a
+diferença observada não estabelece um ganho generalizável dos MQ nem
+identifica sua causa biológica.
+
+\citet{constantino2021} detectaram, por cromatografia gasosa acoplada à
+espectrometria de massas, alterações em voláteis foliares de soja após
+inoculação com \textit{H. glycines}, inclusive antes de diferenças
+morfológicas evidentes. Nesse trabalho, solo e raízes foram isolados da
+coleta gasosa, e os compostos puderam ser investigados individualmente.
+O presente estudo examinou uma mistura gasosa do sistema solo--planta
+com sensores MQ, sem identificar compostos específicos. A concordância
+qualitativa entre a existência de alterações voláteis e a discriminação
+observada aqui sustenta a investigação do nariz eletrônico, mas não
+demonstra que os sensores tenham detectado os mesmos compostos ou que
+a classificação resulte especificamente da infestação pelo nematoide.
+
+Outra abordagem foi apresentada por \citet{santos2022}, que combinaram
+imagens multiespectrais obtidas em campo e aprendizado de máquina para
+distinguir áreas de soja sintomáticas e assintomáticas, com amostragem
+nematológica de solo e raízes. Aquele método mede alterações ópticas da
+vegetação; este mede respostas de sensores a gases em vasos sob condições
+controladas. As tarefas, os rótulos e as unidades de validação diferem,
+de modo que uma comparação direta dos percentuais de acerto não seria
+informativa. Os métodos podem ser complementares em estudos futuros que
+acompanhem, nas mesmas plantas, sinais gasosos, alterações da vegetação
+e presença confirmada do nematoide.
+
+A influência do ambiente constitui uma explicação concorrente relevante.
+\citet{herrmann2024} utilizaram nariz eletrônico em soja e observaram
+respostas relacionadas ao estresse hídrico e ao período do dia. No presente
+experimento, condição do solo, temperatura e pressão também tiveram
+capacidade preditiva. Essas variáveis podem afetar a emissão e o transporte
+de voláteis e a resposta dos sensores; também podem acompanhar diferenças
+entre datas ou procedimentos de coleta. O desenho disponível não permite
+separar esses mecanismos. Por isso, a distinção entre vasos inoculados e
+controles não deve ser interpretada como reconhecimento específico de
+\textit{H. glycines}.
+
+A regra baseada no escore previsto acrescentou uma alternativa à decisão
+binária obrigatória. No corte exploratório de 68\%, o erro entre decisões
+emitidas foi de 0,5072\% com cobertura de 81,89\%
+(Tabela~\ref{tab:res_cortes_seletivos_52486}). Das 9.507 leituras
+indeterminadas, 7.778 seriam classificadas corretamente sem a regra;
+portanto, a acurácia calculada somente nas decisões emitidas precisa ser
+apresentada junto com a cobertura. Permaneceram erros em ambos os sentidos,
+inclusive 136 leituras do grupo inoculado rotuladas como controle,
+relevantes se o sistema for usado para triagem.
+
+A comparação dos cortes quantifica a preferência implícita entre erro e
+abstenção (Figura~\ref{fig:res_erro_cobertura_52486}). Um corte de 66\%
+reduziu o erro observado a 0,8640\%, com cobertura de 87,32\%, e já
+atendeu ao critério exploratório de até 1\% de erro entre decisões.
+Um corte de 70\% reduziu o erro a 0,1479\%, atendendo a até 0,25\%,
+mas deixou mais leituras sem decisão, com cobertura de 78,56\%. O corte
+de 68\% preservou mais decisões que 70\% e evitou mais erros que 66\%,
+aproximando-se da meta intermediária de 0,5\%. Ele não cumpre, porém,
+um teto estrito de 0,5\% nesta amostra; 68,1\% o cumpre, com 0,4783\%
+de erro e 81,66\% de cobertura. Como esses valores foram escolhidos e
+avaliados nas mesmas previsões, nenhum deles pode ser tratado como um
+limiar validado para novos vasos. O escore do \textit{Extra Trees} também
+não foi calibrado como probabilidade individual de acerto.
+
+O alcance do estudo é limitado pelo pequeno número de vasos, pela
+dependência entre leituras da mesma unidade, pela seleção exploratória
+de entradas e coletas e pela ausência de confirmação nematológica
+individual dos rótulos. A validação por vaso impede que leituras do
+mesmo vaso apareçam simultaneamente no treino e no teste, mas não avalia
+necessariamente a transferência para novas datas, condições de solo ou
+ambientes de campo. O balanceamento das leituras também não representa,
+por si, a frequência dos grupos em uma aplicação real.
+
+Para avançar, novos experimentos devem incluir mais vasos independentes,
+inoculação confirmada e controles submetidos ao mesmo procedimento sem
+nematoides. A água do solo, a ordem de medição e as condições ambientais
+devem ser controladas ou registradas de modo a permitir comparações
+pareadas entre grupos; outros estresses e patógenos devem ser incluídos
+para testar especificidade. Medições pareadas por nariz eletrônico e
+GC--MS poderiam investigar quais compostos alcançam a câmara e se
+contribuem para a classificação. Por fim, a seleção de entradas, a
+calibração dos escores e a escolha do limiar de abstenção devem ocorrer
+somente nos dados de treinamento, seguidas de avaliação em vasos e datas
+independentes. Essa validação deverá relatar conjuntamente erros por
+grupo, cobertura e resultados por vaso antes de considerar uma aplicação
+de triagem.

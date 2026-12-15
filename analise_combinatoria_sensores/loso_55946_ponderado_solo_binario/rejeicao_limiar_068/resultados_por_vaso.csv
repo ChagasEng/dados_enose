@@ -1,0 +1,11 @@
+Vaso_id,classe_real,acerto_aceito,erro_aceito,acerto_abstido,erro_abstido,leituras,aceitas,indeterminadas,cobertura_pct
+classe_0_vaso_1,inoculado,3540,0,0,0,3540,3540,0,100.0
+classe_0_vaso_6,inoculado,5689,177,763,564,7193,5866,1327,81.5515084109551
+classe_0_vaso_7,inoculado,5396,0,1758,26,7180,5396,1784,75.15320334261838
+classe_0_vaso_8,inoculado,3620,1,508,766,4895,3621,1274,73.97344228804903
+classe_0_vaso_9,inoculado,3008,0,526,0,3534,3008,526,85.11601584606677
+classe_1_vaso_1,controle,4358,0,2035,0,6393,4358,2035,68.16830908806507
+classe_1_vaso_2,controle,3458,0,337,0,3795,3458,337,91.11989459815547
+classe_1_vaso_3,controle,4868,0,483,70,5421,4868,553,89.79893008669987
+classe_1_vaso_4,controle,6639,0,22,0,6661,6639,22,99.66971926137217
+classe_1_vaso_5,controle,6027,57,903,347,7334,6084,1250,82.9560949004636

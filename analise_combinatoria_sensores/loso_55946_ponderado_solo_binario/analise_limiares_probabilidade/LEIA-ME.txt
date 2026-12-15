@@ -1,0 +1,49 @@
+DISTRIBUICAO DE CONFIANCA E ESCOLHA EXPLORATORIA DE LIMIAR
+
+Fonte: previsoes LOSO por vaso da base de 55.946 leituras. Classe 0 =
+grupo inoculado; classe 1 = controle. Os modelos usaram pesos de classe
+calculados em cada fold de treino. Nenhum modelo foi reajustado aqui.
+
+Confianca = max(P(classe 0), P(classe 1)), sempre entre 0,5 e 1.
+Uma leitura e classificada quando confianca >= limiar; caso contrario,
+fica indeterminada. Nas faixas de confianca, a taxa empirica de erro e
+numero de erros / numero de leituras na faixa. Na curva de limiares,
+erro entre decisoes = erros aceitos / leituras aceitas. Portanto,
+contagens e frequencias entram juntas na avaliacao, sem supor uma
+distribuicao normal. Uma normal ajustada a confianca colocaria massa
+de probabilidade fora do intervalo fisicamente possivel [0,5, 1].
+
+faixas_confianca_acertos_erros.csv: acertos/erros e taxa de erro em dez
+faixas de 5 pontos percentuais para cada modelo e cenario.
+curva_limiares_todos_modelos.csv: contagens, cobertura, taxa de erro,
+erros por grupo experimental e leituras indeterminadas por grupo
+para limiares de 50% a 99%, em passos de 1 ponto percentual.
+resumo_distribuicoes_e_limiares.csv: medianas, erro de calibracao em dez
+faixas (ECE descritivo) e menor limiar observado que alcancou ate 1%
+ou 0,5% de erro entre decisoes, com a cobertura correspondente.
+tabela_todos_modelos_limiar_70_e_meta_1pct.csv: tabela compacta dos seis
+classificadores com limiar 70% e, como EXEMPLO DE CRITERIO, o menor
+limiar observado que atingiu ate 1% de erro entre decisoes.
+bootstrap_por_vaso_et_mq_ambiente.csv: reamostragem de dez vasos para
+mostrar variacao das metricas nos limiares de 65%, 70% e 75%.
+Os PNG/PDF mostram distribuicoes e curvas de cobertura versus erro.
+grafico_simples_acertos_erros_por_confianca.png/pdf e sua tabela CSV
+resumem o Extra Trees com MQ + ambiente em cinco faixas de 10 pontos
+percentuais. A taxa observada de acerto em cada faixa nao e a mesma
+coisa que uma probabilidade calibrada de acerto para um caso novo.
+
+ATENCAO: os limiares candidatos foram escolhidos olhando as mesmas
+previsoes LOSO usadas para calcular o desempenho. Sao exploratorios,
+nao estimativas independentes de desempenho de um limiar ja fixado.
+Nao existe limiar unico "melhor" sem especificar o custo de um erro
+versus o custo de uma leitura indeterminada. Uma funcao explicita e
+L(t) = custo_falso_controle * erros_grupo_0_predito_controle(t)
+     + custo_falso_inoculado * erros_grupo_1_predito_inoculado(t)
+     + custo_indeterminada * indeterminadas(t).
+Os valores desses custos devem ser definidos pelo objetivo do estudo.
+As probabilidades nao foram calibradas. Para definir um limiar
+operacional, e necessario escolher um custo aceitavel de erro versus
+indeterminacao e ajustar calibracao/limiar apenas nos vasos de treino
+de cada rodada externa, ou testar em vasos novos. As leituras de cada
+vaso sao correlacionadas; o bootstrap por vaso tambem e descritivo e
+nao prova generalizacao para uma populacao maior.

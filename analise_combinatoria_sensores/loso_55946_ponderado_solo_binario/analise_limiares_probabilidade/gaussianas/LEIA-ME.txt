@@ -1,0 +1,37 @@
+AJUSTE GAUSSIANO DA CONFIANCA DAS PREVISOES LOSO
+
+Fonte: 55.946 leituras de dez vasos. Para cada modelo/cenario, separou-se
+a confianca max(P(0), P(1)) das previsoes certas e erradas. Uma normal
+foi ajustada a cada grupo pela media e desvio padrao observados; as
+curvas desenhadas foram normalizadas no intervalo possivel [0,5, 1].
+
+Cruzamento com pesos iguais: ponto onde as duas densidades condicionais
+sao iguais. No ET MQ+ambiente, fica perto de 70%, mas ignora que
+acertos e erros tiveram incidencias muito diferentes. NAO deve ser
+usado para justificar o limiar operacional de 70%.
+
+Cruzamento ponderado: densidade de cada grupo multiplicada pela sua
+incidencia observada. O grafico usa a MESMA escala de numero esperado
+de leituras por faixa de 2 pontos percentuais para ambas as curvas.
+Esse ponto significa apenas chance posterior de acerto/erro de 50%,
+nao um erro operacional aceitavel.
+
+Limiar gaussiano para 1% de erro: primeiro limiar em que a integral das
+duas curvas ponderadas acima do limiar preve no maximo 1% de erros entre
+as decisoes. O limiar empirico usa as leituras reais em passos de 1 pp.
+O alvo de 1% e um exemplo para explicitar um criterio, nao uma meta
+previamente estabelecida pelo estudo.
+
+resumo_gaussianas_todos_modelos.csv: parametros e cruzamentos dos seis
+modelos em dois cenarios. Valor vazio = nenhum ponto valido no dominio.
+curvas_gaussianas_et_mq_ambiente.csv: valores das curvas do grafico.
+gaussianas_acertos_erros_et_mq_ambiente.png/pdf: curvas e comparacao
+entre erro previsto pelo ajuste e erro observado.
+
+LIMITES: gaussianas comuns atribuem massa fora de [0,5, 1] e alguns
+modelos produzem muitos escores exatamente 1, inclusive para erros.
+Portanto, o ajuste e uma aproximacao e deve ser conferido contra a
+frequencia empirica. As probabilidades de saida nao foram calibradas.
+Como os limiares foram calculados nas mesmas previsoes LOSO usadas para
+avaliar desempenho, eles sao exploratorios; validar em vasos novos ou
+selecionar e calibrar o limiar dentro dos vasos de treino de cada fold.
