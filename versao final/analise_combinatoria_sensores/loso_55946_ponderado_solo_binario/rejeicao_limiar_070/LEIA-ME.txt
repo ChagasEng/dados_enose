@@ -1,0 +1,25 @@
+REJEICAO ILUSTRATIVA NAS PREVISOES LOSO COM PESOS DE CLASSE
+
+Base: 55.946 leituras, 31 coletas, 10 vasos. Classe 0 = inoculado;
+classe 1 = controle. Os pesos de classe dos classificadores foram
+calculados apenas nos nove vasos de treino de cada rodada LOSO.
+
+Regra aplicada a cada leitura: se P(0) >= 0,70, decidir classe 0;
+se P(1) >= 0,70, decidir classe 1; caso contrario, 'indeterminada'.
+Como P(0) + P(1) = 1, a regiao indeterminada equivale a 0,30 < P(1) < 0,70.
+Este limiar de 0,70 veio como EXEMPLO, nao foi escolhido em validacao interna.
+As probabilidades dos modelos nao foram calibradas. 'Indeterminada' significa
+baixa confianca relativa entre as duas classes, NAO uma terceira classe
+biologica nem prova de que a leitura esta fora das duas distribuicoes.
+
+resumo_classificadores.csv: cobertura, contagens previstas nas classes 0 e 1,
+e acuracia entre as decisoes para os seis classificadores, so MQ e MQ +
+ambiente. As contagens por classe sao PREDICOES, nao diagnosticos confirmados.
+Compare sempre cobertura e acuracia entre as decisoes;
+acuracia entre decisoes usa apenas as leituras que nao foram rejeitadas.
+decisoes_et_mq_ambiente.csv: probabilidades e decisao por leitura do ET.
+et_mq_ambiente_por_vaso.csv: cobertura e acertos do ET por vaso de teste.
+
+Leituras de um mesmo vaso sao correlacionadas. Para avaliar uma regra
+operacional, calibrar probabilidades e selecionar limiar dentro dos vasos
+de treino de cada fold externo, mantendo o vaso de teste intocado.

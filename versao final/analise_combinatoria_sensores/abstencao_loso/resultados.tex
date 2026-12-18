@@ -1,0 +1,48 @@
+\subsubsection{Cobertura e risco seletivo na base completa}
+\label{subsubsec:resultados_abstencao_completa}
+
+Sem abstenção, o Extra Trees com nove entradas errou 8.356 das
+63.492 leituras (13,16\%). Com o corte de 0,68, o modelo emitiu
+53.586 decisões, das quais 47.898 foram corretas e 5.688 incorretas.
+A acurácia de 89,39\% refere-se às decisões emitidas, que abrangeram
+84,40\% das leituras. Entre as 9.906 leituras indeterminadas, a
+classificação binária original teria produzido 2.668 erros e 7.238
+acertos.
+
+\begin{table}[htbp]
+\centering
+\caption{Efeito do limiar de abstenção no Extra Trees com nove entradas
+nas 63.492 leituras da validação LOSO. O risco corresponde à proporção
+de erros entre as decisões emitidas.}
+\label{tab:risco_loso_completa}
+\small
+\begin{tabular}{rrrrrr}
+\hline
+Limiar & Decisões & Indeterminadas & Erros & Cobertura (\%) & Risco (\%) \\
+\hline
+0,50 & 63.492 &      0 & 8.356 & 100,00 & 13,16 \\
+0,60 & 58.043 &  5.449 & 6.787 &  91,42 & 11,69 \\
+0,68 & 53.586 &  9.906 & 5.688 &  84,40 & 10,61 \\
+0,70 & 52.686 & 10.806 & 5.429 &  82,98 & 10,30 \\
+0,80 & 43.504 & 19.988 & 5.080 &  68,52 & 11,68 \\
+0,90 & 30.329 & 33.163 & 4.619 &  47,77 & 15,23 \\
+\hline
+\end{tabular}
+\end{table}
+
+Entre os cortes examinados, o menor risco observado para esse modelo
+foi de 10,30\%, com limiar de 0,70
+(Tabela~\ref{tab:risco_loso_completa}). Ao elevar o limiar para 0,90,
+a cobertura caiu para 47,77\% e o risco aumentou para 15,23\%.
+Dos 4.619 erros que persistiram nesse corte, 3.257 ocorreram no vaso
+controle 2 e 1.358 no vaso inoculado 9. A concentração de erros com
+escores elevados em dois vasos mostra que, nesta base, exigir maior
+confiança do modelo nem sempre reduziu a proporção de erros entre as
+decisões emitidas.
+
+No corte de 0,68, o Extra Trees com apenas os seis MQ apresentou
+cobertura de 77,44\% e risco de 15,40\%. Com apenas as variáveis
+ambientais e operacionais, esses valores foram de 82,52\% e 12,77\%.
+A regressão logística com nove entradas apresentou cobertura de
+78,03\% e risco de 25,17\%. Como cada modelo reteve um conjunto
+próprio de leituras, esses riscos correspondem a coberturas distintas.

@@ -1,0 +1,88 @@
+{
+  "cenario": "01_mq_cru",
+  "titulo": "MQ cru",
+  "descricao": "Somente MQ, depois do corte de pressao.",
+  "dataset": "3_compensacao_umidade_temperatura\\dados_base\\antes_dia_20_pressao_filtrada_estrito_com_ambiente.csv",
+  "features": [
+    "MQ2",
+    "MQ3",
+    "MQ7",
+    "MQ8",
+    "MQ135",
+    "MQ138"
+  ],
+  "linhas_dataset": 63492,
+  "linhas_treino": 41377,
+  "linhas_teste": 22115,
+  "coletas_total": 36,
+  "split": "70/30 por grupos de Coleta dentro de cada classe",
+  "extra_trees": {
+    "accuracy": 0.8986208455799232,
+    "balanced_accuracy": 0.899014420695706,
+    "f1_macro": 0.8985740545724271
+  },
+  "top5_importancia_nativa": [
+    {
+      "feature": "MQ8",
+      "tipo": "mq_cru",
+      "importancia": 0.3763533340807974
+    },
+    {
+      "feature": "MQ7",
+      "tipo": "mq_cru",
+      "importancia": 0.21207091163186392
+    },
+    {
+      "feature": "MQ2",
+      "tipo": "mq_cru",
+      "importancia": 0.13393907749348902
+    },
+    {
+      "feature": "MQ138",
+      "tipo": "mq_cru",
+      "importancia": 0.10271581592568374
+    },
+    {
+      "feature": "MQ135",
+      "tipo": "mq_cru",
+      "importancia": 0.09954229370774804
+    }
+  ],
+  "top5_importancia_permutacao": [
+    {
+      "feature": "MQ8",
+      "tipo": "mq_cru",
+      "importancia_media": 0.09546865044876274,
+      "importancia_desvio": 0.0023360471005133983,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ135",
+      "tipo": "mq_cru",
+      "importancia_media": 0.09392412956439244,
+      "importancia_desvio": 0.004934466346821689,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ7",
+      "tipo": "mq_cru",
+      "importancia_media": 0.04200163093241345,
+      "importancia_desvio": 0.0023592148309574583,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ3",
+      "tipo": "mq_cru",
+      "importancia_media": 0.03863465156719148,
+      "importancia_desvio": 0.0011100689151205812,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ2",
+      "tipo": "mq_cru",
+      "importancia_media": 0.02355636812449462,
+      "importancia_desvio": 0.0004399965279428049,
+      "amostra_teste_usada": 8000
+    }
+  ]
+}

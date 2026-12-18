@@ -1,0 +1,29 @@
+AJUSTE DE MEIAS GAUSSIANAS A CONFIANCA DE ACERTOS E ERROS
+
+Para erros, ajustamos uma meia normal ancorada em confianca 0,50 e
+decrescente ate 1,00. Para acertos, ajustamos a meia normal espelhada,
+ancorada em 1,00 e crescente desde 0,50. O desvio foi estimado por
+maxima verossimilhanca com truncamento ao intervalo permitido.
+As duas curvas sao multiplicadas pela incidencia real de acertos/erros
+ao mostrar contagens no mesmo eixo vertical e calcular cruzamentos.
+
+As faixas 70% e 95% sao faixas que contem essa proporcao dos escores
+de CADA grupo: para erros, da borda 0,50 ate seu quantil; para acertos,
+do seu quantil ate 1,00. Elas NAO sao intervalos de confianca de 70%
+ou 95% para a acuracia, nem o limiar de decisao de 70% ou 95%.
+
+resumo_meias_gaussianas_todos_modelos.csv contem ajustes para os seis
+modelos, com e sem ambiente, cruzamentos, faixas e comparacao de ajuste.
+Distancia total e a diferenca entre frequencias observadas e previstas
+em 25 faixas de 2 pontos percentuais; menor significa melhor ajuste.
+Quando escala_meia_gaussiana_erros fica perto de 10, o ajuste atingiu
+o limite superior da busca: ha erros com confianca muito alta e o
+formato de meia gaussiana decrescente e inadequado para esse modelo.
+
+faixas_70_95_et_mq_ambiente.csv contem limites previstos e observados.
+Os PNG/PDF apresentam curvas, faixas e risco conforme o limiar.
+
+O cruzamento de densidades nao define sozinho um limiar operacional.
+O modelo deve ser conferido contra os dados reais, e a escolha final
+de limiar requer custo aceitavel de erros versus indeterminacoes e
+validacao sem ajustar o limiar nos vasos reservados para teste.

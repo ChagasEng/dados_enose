@@ -1,0 +1,46 @@
+% Inserir após os controles LOSO, antes da subseção de métricas.
+\subsubsection{Classificação com opção de abstenção na base completa}
+\label{subsubsec:abstencao_loso_completa}
+
+Para avaliar o efeito de deixar sem classificação as leituras com
+escores próximos de 0,5, aplicou-se a regra de abstenção por confiança
+máxima descrita por Gumapac~\cite{gumapac2026uncertainty}. A análise
+utilizou as previsões dos quatro controles LOSO nas dez rodadas, sem
+reajuste dos modelos. Cada leitura foi avaliada com o modelo treinado
+nos outros nove vasos.
+
+Para a leitura $i$, definiu-se $p_i$ como a probabilidade estimada para
+a classe controle (classe 1) e $1-p_i$ como a probabilidade estimada
+para a classe inoculada (classe 0). O escore de confiança foi
+$s_i=\max\{1-p_i,p_i\}$. Para cada limiar $\tau$, manteve-se a
+previsão binária original quando $s_i\geq\tau$. Nos demais casos, a
+leitura recebeu a indicação de \textit{indeterminada}. Essa indicação
+representa a abstenção do classificador e preserva as duas classes
+biológicas do experimento.
+
+Avaliaram-se os limiares de 0,50, 0,60, 0,70, 0,80 e 0,90 utilizados
+por Gumapac~\cite{gumapac2026uncertainty}. Incluiu-se também o corte
+de 0,68, já examinado em análises exploratórias deste estudo. Nesse
+corte, classificou-se a leitura como inoculada se $p_i\leq 0{,}32$,
+como controle se $p_i\geq 0{,}68$ e como indeterminada se
+$0{,}32<p_i<0{,}68$. Com $\tau=0{,}50$, todas as leituras receberam
+uma classificação, mantendo-se a classe 1 em caso de empate.
+
+% Inserir o parágrafo seguinte na subseção de métricas, após as métricas por leitura.
+Na análise de abstenção, calcularam-se a cobertura e o risco seletivo
+por leitura~\cite{gumapac2026uncertainty}. Se $N$ é o total de leituras,
+$D_\tau$ é o número de decisões emitidas e $E_\tau$ é o número de erros
+entre essas decisões, então
+\begin{equation}
+    \mathrm{Cobertura}(\tau)=\frac{D_\tau}{N},
+    \qquad
+    \mathrm{Risco}(\tau)=\frac{E_\tau}{D_\tau}
+    \quad (D_\tau>0).
+    \label{eq:cobertura_risco_loso}
+\end{equation}
+A acurácia condicional foi calculada como $1-\mathrm{Risco}(\tau)$.
+As $N-D_\tau$ leituras indeterminadas permaneceram no denominador da
+cobertura e foram excluídas do cálculo do risco. Como os cortes foram
+comparados nas mesmas previsões LOSO, a análise foi exploratória.
+O escore máximo foi utilizado como critério de decisão, sem pressupor
+que estivesse calibrado como probabilidade de acerto.

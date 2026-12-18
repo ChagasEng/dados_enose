@@ -1,0 +1,66 @@
+% Inserir como subsecoes da Discussao do artigo com o ET ponderado.
+\subsection{Compromisso entre erro e abstenção}
+\label{subsec:discussao_compromisso_068}
+
+A classificação com abstenção mudou a pergunta de avaliação. Sem a
+regra, o \textit{Extra Trees} ponderado acertou 53.938/55.946 leituras
+(96,41\%). No corte de 68\%, a acurácia de 99,4983\% refere-se somente
+às 46.838 decisões emitidas, equivalentes a 83,72\% das leituras. Não se
+trata, portanto, de acurácia sobre todas as 55.946 leituras. Das 9.108
+leituras sem decisão, 1.773 seriam erros e 7.335 seriam acertos da
+classificação original. A rejeição retira a maior parte dos erros, mas
+também impede a emissão de muitos rótulos corretos.
+
+O corte de 68\% foi tomado como compromisso exploratório para obter erro
+próximo de 0,5\% entre as decisões. Em comparação com 65\%, ele evita
+257 erros adicionais, mas deixa de emitir 3.274 acertos adicionais e
+reduz a cobertura em 6,31 pontos percentuais. Em comparação com 71\%,
+preserva 1.750 acertos e 3,42 pontos percentuais de cobertura, ao custo
+de aceitar 163 erros adicionais. Os dados quantificam essa troca; a
+preferência por um corte depende do custo de classificar incorretamente
+um vaso e da possibilidade de repetir uma leitura indeterminada. O valor
+de 68\% não é um ótimo universal e, nesta base, seu erro observado de
+0,5017\% fica ligeiramente acima de um teto estrito de 0,5\%.
+Nos outros cinco classificadores com MQ e variáveis ambientais, aplicar
+o mesmo corte resultou em erros entre decisões emitidas de 2,21\% a
+10,21\%. Logo, o corte precisa ser examinado para cada classificador.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{analise_combinatoria_sensores/loso_55946_ponderado_solo_binario/rejeicao_limiar_068/destino_leituras_por_limiar.pdf}
+\caption{Destino das mesmas leituras nos cortes de 65\%, 68\%, 69\% e
+71\%: acertos e erros aceitos ou abstidos. Cada barra totaliza as
+55.946 leituras, mostrando a perda de cobertura ao elevar o limiar.}
+\label{fig:destino_leituras_limiar}
+\end{figure}
+
+\subsection{Erros residuais e limites da interpretação}
+\label{subsec:discussao_limites_068}
+
+A matriz de três saídas mostra que a abstenção não elimina os erros mais
+relevantes para a triagem. Entre as decisões emitidas, 178 leituras do
+grupo inoculado foram rotuladas como controle e 57 do controle como
+inoculadas. Os 235 erros concentram-se em três dos dez vasos, com 177
+em um único vaso inoculado. A alta acurácia condicional agregada,
+portanto, não descreve uniformemente o desempenho de cada vaso. Além
+disso, ``indeterminado'' expressa apenas escore insuficiente para emitir
+um dos dois rótulos, não a presença de uma terceira condição biológica
+nem a comprovação de que a leitura original estava errada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{analise_combinatoria_sensores/loso_55946_ponderado_solo_binario/rejeicao_limiar_068/erros_indeterminadas_por_vaso.pdf}
+\caption{Erros ainda aceitos e leituras indeterminadas por vaso no corte
+de 68\%. I identifica vasos inoculados e C, vasos controle.}
+\label{fig:limiar068_por_vaso}
+\end{figure}
+
+O escore do classificador não foi calibrado como probabilidade individual
+de acerto. O corte de 68\% e sua taxa de erro foram avaliados nas mesmas
+previsões LOSO utilizadas para escolher o ponto, e as 55.946 leituras
+são observações repetidas de apenas dez vasos. Logo, a taxa observada de
+0,5017\% não garante esse desempenho em novos vasos. Para avaliar uma
+regra operacional, o custo de erro e de abstenção deve ser definido antes
+da análise; seleção de entradas, calibração e escolha do limiar devem
+ocorrer somente nos vasos de treinamento de cada rodada externa, seguidas
+de avaliação sem reajuste em vasos novos ou em validação aninhada.

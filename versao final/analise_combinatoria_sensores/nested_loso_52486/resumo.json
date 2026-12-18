@@ -1,0 +1,14 @@
+{
+  "n_leituras": 52486,
+  "n_vasos": 10,
+  "acuracia_leitura_pooled": 0.9561216324353161,
+  "acuracia_balanceada_leitura_pooled": 0.9561216324353161,
+  "f1_macro_leitura_pooled": 0.9560955611424886,
+  "media_acuracia_leitura_por_vaso": 0.9609666436726716,
+  "media_balanceada_por_classe_de_vasos": 0.9609666436726714,
+  "vasos_corretos": 10,
+  "coletas_corretas": 29,
+  "n_coletas": 31,
+  "clopper_pearson_vaso_95_inferior": 0.6915028921812392,
+  "clopper_pearson_vaso_95_superior": 1.0
+}

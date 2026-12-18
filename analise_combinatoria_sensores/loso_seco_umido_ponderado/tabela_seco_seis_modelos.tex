@@ -1,0 +1,31 @@
+% Pacotes necessários no preâmbulo: float, booktabs, tabularx e array.
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Desempenho por leitura na validação LOSO por vaso com 33.775 leituras de solo seco (15.138 inoculadas e 18.637 controles) e ponderação de classes no treino. Os sensores MQ-2, MQ-3, MQ-8, MQ-135 e MQ-138 foram avaliados isoladamente e com temperatura.}
+\label{tab:loso_seco}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.95cm}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Modelo & Acurácia (\%) & Acurácia bal. (\%) & Recall$^{*}$ (\%) & F1 macro (\%) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Cinco sensores MQ}} \\
+Extra Trees & 98,14 & 97,99 & 96,52 & 98,11 \\
+Random Forest & 93,23 & 92,76 & 88,20 & 93,10 \\
+TCN & 92,59 & 91,77 & 83,88 & 92,35 \\
+MLP (ANN) & 94,78 & 94,31 & 89,80 & 94,67 \\
+k-NN & 96,49 & 96,13 & 92,59 & 96,43 \\
+Ensemble & 93,93 & 93,24 & 86,53 & 93,77 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Cinco sensores MQ + temperatura}} \\
+Extra Trees & 97,80 & 97,55 & 95,09 & 97,76 \\
+Random Forest & 93,69 & 93,18 & 88,30 & 93,55 \\
+TCN & 97,70 & 97,44 & 94,87 & 97,67 \\
+MLP (ANN) & 95,22 & 94,75 & 90,19 & 95,12 \\
+k-NN & 91,56 & 90,63 & 81,61 & 91,27 \\
+Ensemble & 94,80 & 94,20 & 88,41 & 94,67 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize $^{*}$Recall da classe 0 (inoculado). O ensemble usa a média simples das probabilidades dos cinco classificadores. A análise é exploratória porque erros anteriores orientaram parte das exclusões.}
+\end{table}

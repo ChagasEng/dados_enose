@@ -1,0 +1,11 @@
+vaso,classe,n_leituras,cenario_selecionado,modelo_selecionado,acuracia_leitura,probabilidade_media_classe_1,predicao_vaso,acerto_vaso
+classe_0_vaso_1,0,3527,mq_ambiente,et,1.0,0.05022372251075662,0,1
+classe_0_vaso_6,0,7165,mq_ambiente,knn,0.8706210746685276,0.12678722818252278,0,1
+classe_0_vaso_7,0,7153,mq_ambiente,et,1.0,0.2276965114655801,0,1
+classe_0_vaso_8,0,4877,mq_ambiente,knn,0.8228419110108673,0.18331676734978705,0,1
+classe_0_vaso_9,0,3521,mq_ambiente,et,1.0,0.0960362831039345,0,1
+classe_1_vaso_1,1,5667,mq_ambiente,et,1.0,0.8624882693515005,1,1
+classe_1_vaso_2,1,3364,mq_ambiente,ensemble,1.0,0.9311225415903038,1,1
+classe_1_vaso_3,1,4805,mq_ambiente,et,0.9806451612903225,0.8247458255439899,1,1
+classe_1_vaso_4,1,5905,mq_ambiente,et,1.0,0.898248406671176,1,1
+classe_1_vaso_5,1,6502,mq_ambiente,et,0.9355582897569978,0.7946009118113332,1,1

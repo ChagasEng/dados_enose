@@ -1,0 +1,38 @@
+As 55.946 leituras das 31 coletas selecionadas foram mantidas na análise, sem subamostragem para igualar as classes. A validação \textit{leave-one-subject-out} (LOSO) reservou um dos dez vasos para teste em cada rodada. Os pesos das classes foram calculados exclusivamente nas leituras dos nove vasos de treinamento de cada rodada, pela expressão $w_c=N_{\mathrm{treino}}/(2n_{c,\mathrm{treino}})$, em que $n_{c,\mathrm{treino}}$ é o número de leituras da classe $c$ no treino. Esses pesos foram aplicados ao ajuste do \textit{Extra Trees}, \textit{Random Forest} e MLP. No k-NN, os votos dos cinco vizinhos foram ponderados pela distância e pelo peso de sua classe. Na TCN, a função de perda utilizou pesos calculados a partir das janelas dos vasos de treino. A acurácia balanceada e o F1 macro foram calculados nas previsões dos vasos reservados, sem reponderar o conjunto de teste. A unidade principal de avaliação foi a leitura; as previsões por coleta e por vaso foram obtidas pela média das probabilidades.
+
+\subsection{Regra de decisão com abstenção}
+\label{subsec:metodo_abstencao_068}
+
+Como análise exploratória posterior à validação LOSO, aplicou-se às
+55.946 probabilidades já armazenadas do \textit{Extra Trees} ponderado,
+com cinco sensores MQ, condição binária do solo, temperatura e pressão,
+um limiar único de escore de 68\%. Para cada leitura, definiu-se
+$S=\max\{P(0),P(1)\}$, em que 0 representa o grupo inoculado e 1 o grupo
+controle. Quando $S\geq 0{,}68$, emitiu-se a classe de maior escore;
+quando $S<0{,}68$, a saída foi ``indeterminado''. Como $P(0)+P(1)=1$,
+isso equivale a decidir inoculado se $P(1)\leq 0{,}32$, controle se
+$P(1)\geq 0{,}68$ e abster-se entre esses valores. Não houve novo ajuste
+do classificador nem calibração das probabilidades.
+
+O valor de 68\% foi escolhido retrospectivamente nesta base por produzir
+erro observado próximo de 0,5\% entre as decisões emitidas, e foi
+comparado descritivamente com os cortes de 65\%, 69\% e 71\%. Os resultados
+foram contabilizados em quatro categorias mutuamente exclusivas:
+acerto aceito, erro aceito, acerto abstido e erro abstido. As duas últimas
+constituem as saídas indeterminadas; ``acerto abstido'' mede decisões
+corretas que se perderiam com a abstenção. A cobertura é a fração de
+leituras com decisão emitida, e o erro entre decisões emitidas é o número
+de erros aceitos dividido pelo número de leituras aceitas. Foi construída
+também uma matriz da classe experimental por três saídas e um resumo por
+vaso. Como verificação complementar da dependência do classificador,
+aplicou-se o mesmo corte às previsões dos outros modelos e do cenário
+somente MQ, sem transferir a escolha do limiar como regra operacional.
+O rótulo indeterminado não representa uma terceira classe biológica.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{analise_combinatoria_sensores/loso_55946_ponderado_solo_binario/rejeicao_limiar_068/regra_decisao_068.pdf}
+\caption{Regra de três saídas aplicada ao escore da classe controle.
+Os limites 0,32 e 0,68 correspondem ao limiar de escore máximo de 68\%.}
+\label{fig:regra_decisao_068}
+\end{figure}

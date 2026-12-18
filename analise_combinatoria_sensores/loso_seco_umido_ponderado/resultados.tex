@@ -1,0 +1,8 @@
+﻿\paragraph{Resultados por condição de solo.}
+Com cinco sensores MQ, o Extra Trees apresentou a maior acurácia balanceada no solo seco (97,99\%, Tabela~\ref{tab:loso_seco}), enquanto o k-NN apresentou o maior valor no solo úmido (92,13\%, Tabela~\ref{tab:loso_umido}). Com a inclusão da temperatura, esses modelos continuaram com as maiores acurácias balanceadas em suas respectivas condições, com 97,55\% e 90,06\%. Para o Extra Trees em solo úmido, a acurácia balanceada aumentou de 81,71\% para 89,71\% ao incluir a temperatura.
+
+\paragraph{Seleção interna do classificador.}
+Com a seleção aninhada, a inclusão da temperatura elevou a acurácia balanceada de 91,67\% para 97,55\% no seco e de 81,24\% para 85,58\% no úmido. No úmido, o recall dos inoculados caiu de 83,79\% para 77,65\%. O desempenho variou entre vasos. No cenário com apenas os MQ, a seleção interna escolheu a TCN para o vaso inoculado 7 no seco, acertando 1.797 das 4.237 leituras. No úmido, selecionou o Extra Trees para o vaso controle 1, classificando incorretamente as 2.104 leituras como inoculadas.
+
+\paragraph{Sensibilidade aos critérios de análise.}
+Aplicar o corte histórico de solo a cada leitura, em vez da mediana por coleta, alterou a acurácia balanceada do Extra Trees com cinco MQ de 97,99\% para 97,66\% no seco e de 81,71\% para 81,61\% no úmido. Na base anterior às cinco exclusões, com 36 coletas, o mesmo classificador com os cinco MQ apresentou 91,95\% no seco e 64,20\% no úmido. As diferenças entre as condições devem ser interpretadas considerando os dias de coleta distintos e o caráter exploratório das exclusões.

@@ -1,0 +1,11 @@
+﻿\paragraph{Desempenho por leitura.}
+Na base filtrada de 55.946 leituras, o Extra Trees apresentou a maior acurácia entre os seis candidatos nos dois cenários (Tabela~\ref{tab:loso_modelos}). Com os cinco sensores MQ, a acurácia foi de 94,88\% e o recall de inoculados foi de 89,94\%. Ao incluir condição binária do solo, temperatura e pressão, esses valores atingiram 96,41\% e 94,18\%, respectivamente.
+
+\paragraph{Seleção aninhada.}
+Com os cinco MQ, o LOSO interno selecionou o Extra Trees nas dez rodadas da base filtrada. Com as oito entradas, selecionou o Extra Trees em sete rodadas e o ensemble, o k-NN e a MLP em uma rodada cada. A seleção aninhada com oito entradas alcançou 96,12\% de acurácia, 95,98\% de acurácia balanceada, 93,55\% de recall dos inoculados e 96,09\% de F1 macro.
+
+\paragraph{Contribuição das variáveis ambientais.}
+Na base filtrada, a inclusão do solo binário no conjunto que já continha cinco MQ, temperatura e pressão alterou a acurácia do Extra Trees de 96,57\% para 96,41\% e a da seleção aninhada de 96,18\% para 96,12\%. A mudança variou entre classificadores. Por exemplo, a acurácia do Random Forest passou de 93,16\% para 94,08\%. Apenas com as três variáveis ambientais, o Extra Trees atingiu 89,77\% na base filtrada e 77,97\% na completa. As condições de coleta, portanto, contêm informação associada às classes experimentais. Esses resultados não demonstram compensação ambiental dos sinais MQ.
+
+\paragraph{Influência das exclusões.}
+Na base completa de 63.492 leituras, a seleção aninhada alcançou 79,64\% de acurácia com os cinco MQ e 86,84\% com as oito entradas. Nesse último cenário, o Extra Trees foi selecionado nas dez rodadas. Ao separar as predições externas desse modelo, a acurácia foi de 96,54\% nas 55.946 leituras mantidas e 14,90\% nas 7.546 excluídas. Após o reajuste com a base filtrada, a acurácia do Extra Trees nas mesmas 55.946 leituras foi de 96,41\%. A diferença global decorreu principalmente da composição do conjunto avaliado. Como erros anteriores orientaram parte das exclusões, os resultados da base filtrada são exploratórios.

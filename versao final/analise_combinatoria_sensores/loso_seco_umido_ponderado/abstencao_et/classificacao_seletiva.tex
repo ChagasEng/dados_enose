@@ -1,0 +1,79 @@
+% Pacotes necessários: float, booktabs e graphicx.
+\subsection{Classificação seletiva por limiar de confiança}
+\label{subsec:res_classificacao_seletiva}
+
+A classificação seletiva foi avaliada separadamente nas 33.775 leituras de solo seco e nas 22.171 de solo úmido. Para cada condição, utilizaram-se as predições externas do \textit{Extra Trees} na validação LOSO por vaso, com ponderação das classes no treinamento. O modelo recebeu os sinais dos sensores MQ-2, MQ-3, MQ-8, MQ-135 e MQ-138 e a temperatura. A condição do solo foi definida pela mediana do índice de solo de cada coleta.
+
+Para cada leitura, definiu-se o escore de confiança como \(s=\max\{\hat p_0,\hat p_1\}\), em que \(\hat p_0\) e \(\hat p_1\) são as estimativas do classificador para as classes inoculado e controle. Quando \(s\geq\tau\), atribuiu-se a classe de maior escore. As demais leituras foram consideradas indeterminadas. A cobertura corresponde à fração de leituras classificadas e a acurácia seletiva à fração de acertos entre as classificadas. Os escores não passaram por calibração adicional.
+
+\paragraph{Solo seco.}
+Sem abstenção, o classificador acertou 33.032 das 33.775 leituras e cometeu 743 erros (Tabela~\ref{tab:limiares_confianca}). Com o limiar de 68\%, foram emitidas 31.257 decisões, das quais 30.950 corretas e 307 incorretas. A cobertura foi de 92,54\% e a acurácia seletiva, de 99,018\%. Das 2.518 leituras indeterminadas, 436 correspondiam a erros e 2.082 a acertos na classificação original. A abstenção rejeitou 58,68\% dos erros originais. Os 307 erros remanescentes concentraram-se no vaso inoculado 7.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Classificação seletiva do \textit{Extra Trees} em solo seco com cinco MQ + temperatura. A cobertura considera as 33.775 leituras e a acurácia considera apenas as classificadas.}
+\label{tab:limiares_confianca}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Limiar & Classificadas & Acertos & Indeterminadas & Erros & Cobertura (\%) & Acurácia (\%) \\
+\midrule
+Sem abstenção & 33.775 & 33.032 & 0 & 743 & 100,00 & 97,800 \\
+60\% & 31.982 & 31.673 & 1.793 & 309 & 94,69 & 99,034 \\
+62\% & 31.860 & 31.552 & 1.915 & 308 & 94,33 & 99,033 \\
+64\% & 31.792 & 31.484 & 1.983 & 308 & 94,13 & 99,031 \\
+66\% & 31.596 & 31.289 & 2.179 & 307 & 93,55 & 99,028 \\
+67\% & 31.476 & 31.169 & 2.299 & 307 & 93,19 & 99,025 \\
+\textbf{68\%} & \textbf{31.257} & \textbf{30.950} & \textbf{2.518} & \textbf{307} & \textbf{92,54} & \textbf{99,018} \\
+69\% & 30.918 & 30.611 & 2.857 & 307 & 91,54 & 99,007 \\
+70\% & 30.657 & 30.350 & 3.118 & 307 & 90,77 & 98,999 \\
+72\% & 30.415 & 30.108 & 3.360 & 307 & 90,05 & 98,991 \\
+74\% & 30.236 & 29.929 & 3.539 & 307 & 89,52 & 98,985 \\
+76\% & 29.891 & 29.584 & 3.884 & 307 & 88,50 & 98,973 \\
+78\% & 29.621 & 29.323 & 4.154 & 298 & 87,70 & 98,994 \\
+80\% & 29.100 & 28.883 & 4.675 & 217 & 86,16 & 99,254 \\
+82\% & 28.350 & 28.212 & 5.425 & 138 & 83,94 & 99,513 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\paragraph{Solo úmido.}
+Sem abstenção, o classificador acertou 19.881 das 22.171 leituras e cometeu 2.290 erros (Tabela~\ref{tab:limiares_confianca_umido}). Com o limiar de 68\%, foram emitidas 13.225 decisões, das quais 13.192 corretas e 33 incorretas. A cobertura foi de 59,65\% e a acurácia seletiva, de 99,750\%. Das 8.946 leituras indeterminadas, 2.257 correspondiam a erros e 6.689 a acertos na classificação original. A abstenção rejeitou 98,56\% dos erros originais.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Classificação seletiva do \textit{Extra Trees} em solo úmido com cinco MQ + temperatura. A cobertura considera as 22.171 leituras e a acurácia considera apenas as classificadas.}
+\label{tab:limiares_confianca_umido}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Limiar & Classificadas & Acertos & Indeterminadas & Erros & Cobertura (\%) & Acurácia (\%) \\
+\midrule
+Sem abstenção & 22.171 & 19.881 & 0 & 2.290 & 100,00 & 89,671 \\
+60\% & 16.394 & 15.727 & 5.777 & 667 & 73,94 & 95,931 \\
+62\% & 15.645 & 15.229 & 6.526 & 416 & 70,57 & 97,341 \\
+64\% & 14.835 & 14.568 & 7.336 & 267 & 66,91 & 98,200 \\
+66\% & 13.881 & 13.767 & 8.290 & 114 & 62,61 & 99,179 \\
+67\% & 13.512 & 13.450 & 8.659 & 62 & 60,94 & 99,541 \\
+\textbf{68\%} & \textbf{13.225} & \textbf{13.192} & \textbf{8.946} & \textbf{33} & \textbf{59,65} & \textbf{99,750} \\
+69\% & 12.761 & 12.744 & 9.410 & 17 & 57,56 & 99,867 \\
+70\% & 12.198 & 12.192 & 9.973 & 6 & 55,02 & 99,951 \\
+72\% & 10.972 & 10.972 & 11.199 & 0 & 49,49 & 100,000 \\
+74\% & 10.239 & 10.239 & 11.932 & 0 & 46,18 & 100,000 \\
+76\% & 9.745 & 9.745 & 12.426 & 0 & 43,95 & 100,000 \\
+78\% & 9.397 & 9.397 & 12.774 & 0 & 42,38 & 100,000 \\
+80\% & 9.008 & 9.008 & 13.163 & 0 & 40,63 & 100,000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\paragraph{Relação entre erro e cobertura.}
+O limiar de 68\% foi mantido como referência comum. No solo seco, a taxa de erro entre as decisões emitidas foi de 0,982\%. No solo úmido, a taxa caiu para 0,250\%, mas 40,35\% das leituras ficaram indeterminadas. O aumento do limiar nem sempre elevou a acurácia seletiva. No solo seco, por exemplo, os limiares de 66\% e 76\% mantiveram os mesmos 307 erros, enquanto o número de acertos diminuiu.
+
+Adotando como critério uma taxa de erro de até 0,5\% e cobertura superior a 80\%, o primeiro limiar inteiro que atendeu a ambas as condições no solo seco foi 82\%. Foram obtidos 28.212 acertos em 28.350 decisões, com 138 erros, 5.425 abstenções, cobertura de 83,94\% e acurácia seletiva de 99,513\%. No solo úmido, nenhum limiar atendeu simultaneamente aos dois critérios. Ao avaliar todos os escores distintos, a maior cobertura observada com erro de até 0,5\% foi de 61,21\%. Com limiar de 67\%, a cobertura foi de 60,94\% e a acurácia seletiva, de 99,541\%.
+
+A comparação é exploratória. Os limiares foram examinados após a obtenção das predições externas, e parte das exclusões de coletas foi orientada por erros anteriores. A confirmação dos limiares em novos vasos requer avaliação independente. Como os dias de coleta diferiram entre as condições, as diferenças observadas não podem ser atribuídas exclusivamente à umidade do solo.

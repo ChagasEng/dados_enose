@@ -1,0 +1,11 @@
+Vaso_id,classe_real,acerto_aceito,erro_aceito,acerto_abstido,erro_abstido,leituras
+classe_0_vaso_1,inoculado,3527,0,0,0,3527
+classe_0_vaso_6,inoculado,5726,123,754,562,7165
+classe_0_vaso_7,inoculado,5159,0,1994,0,7153
+classe_0_vaso_8,inoculado,3610,13,517,737,4877
+classe_0_vaso_9,inoculado,3052,0,469,0,3521
+classe_1_vaso_1,controle,3944,0,1723,0,5667
+classe_1_vaso_2,controle,2574,0,790,0,3364
+classe_1_vaso_3,controle,4141,0,571,93,4805
+classe_1_vaso_4,controle,5869,0,36,0,5905
+classe_1_vaso_5,controle,5159,82,924,337,6502

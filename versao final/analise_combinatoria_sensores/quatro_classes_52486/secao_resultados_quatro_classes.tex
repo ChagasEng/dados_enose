@@ -1,0 +1,124 @@
+\subsection{Análises exploratórias: quatro classes, sensores MQ, variáveis ambientais e classificadores}
+\label{subsec:res_mq_quatro_classes}
+
+As 52.486 leituras foram reorganizadas em quatro categorias: saudável seco (classe 0), saudável molhado (classe 1), infectado seco (classe 2) e infectado molhado (classe 3). Os termos ``saudável'' e ``infectado'' designam os grupos experimentais controle e inoculado, sem confirmação nematológica individual. A condição binária do solo preservou a codificação anterior (1 = seco; 0 = molhado). A validação LOSO manteve um vaso fora do treinamento em cada uma das dez rodadas. As métricas por leitura dos seis classificadores são apresentadas na Tabela~\ref{tab:loso_modelos_4classes}; as métricas por classe estão nas Tabelas~\ref{tab:loso_por_classe_mq} e~\ref{tab:loso_por_classe_mq_ambiente}.
+
+Com apenas os cinco sensores MQ, o \textit{Extra Trees} (ET) classificou corretamente 47.989 das 52.486 leituras (91,43\%). Com MQ, condição do solo, temperatura e pressão, acertou 50.641 leituras (96,48\%), diferença descritiva de 5,05 pontos percentuais. Com apenas condição do solo, temperatura e pressão, sem MQ, o ET acertou 46.021 leituras (87,68\%). Essas comparações são exploratórias porque as entradas e as coletas analisadas foram escolhidas com base nos mesmos dez vasos.
+
+A inclusão da condição do solo, da temperatura e da pressão elevou a acurácia dos seis classificadores nesta tarefa de quatro classes. Na configuração com todas as entradas, o ET apresentou a maior acurácia (96,48\%), seguido pela MLP (94,10\%), pelo ensemble (92,87\%), pelo k-NN (92,81\%), pelo \textit{Random Forest} (90,96\%) e pela TCN (90,14\%). O ensemble reuniu ET, \textit{Random Forest}, TCN, MLP e k-NN pela média não ponderada das quatro probabilidades de classe; sua composição foi definida após a inspeção de desempenhos anteriores e é exploratória.
+
+O recall da classe 3 (infectado molhado) foi de 88,36\% para o ET com todas as entradas, inferior ao da classe 2 (infectado seco; 99,99\%). A condição do solo integra a definição do alvo e também a segunda configuração de entradas. Assim, o acerto das quatro classes inclui a identificação da condição seca ou molhada e não deve ser interpretado isoladamente como detecção de inoculação. As diferenças entre modelos são descritivas, sem teste pareado de superioridade.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Comparação exploratória por leitura dos seis classificadores na validação LOSO por vaso com quatro classes e 52.486 leituras. As classes são: 0 = saudável seco; 1 = saudável molhado; 2 = infectado seco; 3 = infectado molhado. A base original tinha 26.243 leituras em cada grupo binário, mas as quatro subclasses têm tamanhos diferentes.}
+\label{tab:loso_modelos_4classes}
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & Acurácia (\%) & Acurácia bal. (\%) & Recall macro (\%) & F1 macro (\%) \\
+\midrule
+\multicolumn{5}{l}{\textit{Cinco sensores MQ}} \\
+Extra Trees & 91,43 & 89,69 & 89,69 & 90,02 \\
+Random Forest & 85,03 & 83,22 & 83,22 & 83,16 \\
+TCN & 88,18 & 87,11 & 87,11 & 87,35 \\
+MLP (ANN) & 87,74 & 86,56 & 86,56 & 86,60 \\
+k-NN & 88,66 & 86,62 & 86,62 & 86,40 \\
+Ensemble & 90,97 & 90,47 & 90,47 & 90,15 \\
+\midrule
+\multicolumn{5}{l}{\textit{Cinco sensores MQ + solo binário, temperatura e pressão}} \\
+Extra Trees & 96,48 & 95,71 & 95,71 & 95,59 \\
+Random Forest & 90,96 & 90,62 & 90,62 & 90,50 \\
+TCN & 90,14 & 88,97 & 88,97 & 88,78 \\
+MLP (ANN) & 94,10 & 93,35 & 93,35 & 93,36 \\
+k-NN & 92,81 & 92,10 & 92,10 & 92,03 \\
+Ensemble & 92,87 & 92,08 & 92,08 & 92,00 \\
+\bottomrule
+\end{tabular}
+\vspace{0.1cm}
+\parbox{\linewidth}{\footnotesize Em classificação multiclasse, o recall macro é numericamente igual à acurácia balanceada. O solo binário compõe o alvo de quatro classes e também integra a segunda configuração de entradas.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Precisão, recall e F1 por classe para os classificadores com apenas cinco sensores MQ, na validação LOSO por vaso. As métricas são calculadas por leitura.}
+\label{tab:loso_por_classe_mq}
+\begin{tabular}{llrrrr}
+\toprule
+Modelo & Classe & Leituras & Precisão (\%) & Recall (\%) & F1 (\%) \\
+\midrule
+Extra Trees & 0 (saudável seco) & 16.516 & 90,95 & 99,39 & 94,98 \\
+ & 1 (saudável molhado) & 9.727 & 81,67 & 79,02 & 80,32 \\
+ & 2 (infectado seco) & 15.081 & 99,31 & 95,82 & 97,53 \\
+ & 3 (infectado molhado) & 11.162 & 90,09 & 84,55 & 87,23 \\
+\midrule
+Random Forest & 0 (saudável seco) & 16.516 & 89,19 & 95,70 & 92,33 \\
+ & 1 (saudável molhado) & 9.727 & 67,76 & 77,83 & 72,45 \\
+ & 2 (infectado seco) & 15.081 & 97,35 & 88,50 & 92,72 \\
+ & 3 (infectado molhado) & 11.162 & 80,02 & 70,84 & 75,15 \\
+\midrule
+TCN & 0 (saudável seco) & 16.516 & 84,78 & 97,29 & 90,60 \\
+ & 1 (saudável molhado) & 9.727 & 75,04 & 88,76 & 81,33 \\
+ & 2 (infectado seco) & 15.081 & 96,74 & 88,12 & 92,23 \\
+ & 3 (infectado molhado) & 11.162 & 100,00 & 74,27 & 85,24 \\
+\midrule
+MLP (ANN) & 0 (saudável seco) & 16.516 & 86,23 & 97,48 & 91,51 \\
+ & 1 (saudável molhado) & 9.727 & 72,95 & 89,15 & 80,24 \\
+ & 2 (infectado seco) & 15.081 & 97,12 & 88,41 & 92,56 \\
+ & 3 (infectado molhado) & 11.162 & 96,89 & 71,19 & 82,07 \\
+\midrule
+k-NN & 0 (saudável seco) & 16.516 & 95,60 & 99,65 & 97,58 \\
+ & 1 (saudável molhado) & 9.727 & 69,64 & 83,56 & 75,97 \\
+ & 2 (infectado seco) & 15.081 & 99,60 & 95,01 & 97,25 \\
+ & 3 (infectado molhado) & 11.162 & 82,70 & 68,25 & 74,78 \\
+\midrule
+Ensemble & 0 (saudável seco) & 16.516 & 89,79 & 99,62 & 94,45 \\
+ & 1 (saudável molhado) & 9.727 & 77,75 & 99,20 & 87,18 \\
+ & 2 (infectado seco) & 15.081 & 99,53 & 87,80 & 93,30 \\
+ & 3 (infectado molhado) & 11.162 & 99,44 & 75,26 & 85,68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Precisão, recall e F1 por classe para os classificadores com cinco sensores MQ, solo binário, temperatura e pressão, na validação LOSO por vaso. As métricas são calculadas por leitura.}
+\label{tab:loso_por_classe_mq_ambiente}
+\begin{tabular}{llrrrr}
+\toprule
+Modelo & Classe & Leituras & Precisão (\%) & Recall (\%) & F1 (\%) \\
+\midrule
+Extra Trees & 0 (saudável seco) & 16.516 & 99,98 & 99,90 & 99,94 \\
+ & 1 (saudável molhado) & 9.727 & 87,63 & 94,57 & 90,97 \\
+ & 2 (infectado seco) & 15.081 & 99,89 & 99,99 & 99,94 \\
+ & 3 (infectado molhado) & 11.162 & 94,94 & 88,36 & 91,53 \\
+\midrule
+Random Forest & 0 (saudável seco) & 16.516 & 90,35 & 96,22 & 93,19 \\
+ & 1 (saudável molhado) & 9.727 & 83,25 & 94,00 & 88,30 \\
+ & 2 (infectado seco) & 15.081 & 95,54 & 88,75 & 92,02 \\
+ & 3 (infectado molhado) & 11.162 & 94,11 & 83,52 & 88,50 \\
+\midrule
+TCN & 0 (saudável seco) & 16.516 & 92,48 & 99,22 & 95,73 \\
+ & 1 (saudável molhado) & 9.727 & 76,00 & 90,28 & 82,53 \\
+ & 2 (infectado seco) & 15.081 & 99,08 & 91,19 & 94,97 \\
+ & 3 (infectado molhado) & 11.162 & 89,92 & 75,16 & 81,88 \\
+\midrule
+MLP (ANN) & 0 (saudável seco) & 16.516 & 96,27 & 97,75 & 97,01 \\
+ & 1 (saudável molhado) & 9.727 & 89,06 & 89,32 & 89,19 \\
+ & 2 (infectado seco) & 15.081 & 97,50 & 95,89 & 96,69 \\
+ & 3 (infectado molhado) & 11.162 & 90,71 & 90,44 & 90,57 \\
+\midrule
+k-NN & 0 (saudável seco) & 16.516 & 92,51 & 99,99 & 96,10 \\
+ & 1 (saudável molhado) & 9.727 & 83,58 & 93,21 & 88,14 \\
+ & 2 (infectado seco) & 15.081 & 99,99 & 91,16 & 95,37 \\
+ & 3 (infectado molhado) & 11.162 & 93,47 & 84,04 & 88,51 \\
+\midrule
+Ensemble & 0 (saudável seco) & 16.516 & 93,35 & 99,81 & 96,47 \\
+ & 1 (saudável molhado) & 9.727 & 83,27 & 92,45 & 87,62 \\
+ & 2 (infectado seco) & 15.081 & 99,77 & 92,25 & 95,86 \\
+ & 3 (infectado molhado) & 11.162 & 92,77 & 83,81 & 88,06 \\
+\bottomrule
+\end{tabular}
+\end{table}

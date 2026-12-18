@@ -1,0 +1,91 @@
+{
+  "cenario": "02_mq_ambiente_confirmado",
+  "titulo": "MQ + BMP280 + solo capacitivo",
+  "descricao": "MQ cru com ambiente confirmado: Soil capacitivo, Temp BMP280 e Pres BMP280.",
+  "dataset": "3_compensacao_umidade_temperatura\\dados_base\\antes_dia_20_pressao_filtrada_estrito_com_ambiente.csv",
+  "features": [
+    "MQ2",
+    "MQ3",
+    "MQ7",
+    "MQ8",
+    "MQ135",
+    "MQ138",
+    "Soil_indice_0_1",
+    "Temp_C",
+    "Pres_kPa"
+  ],
+  "linhas_dataset": 63492,
+  "linhas_treino": 41377,
+  "linhas_teste": 22115,
+  "coletas_total": 36,
+  "split": "70/30 por grupos de Coleta dentro de cada classe",
+  "extra_trees": {
+    "accuracy": 0.8792674655211395,
+    "balanced_accuracy": 0.8788983288311448,
+    "f1_macro": 0.8790549583209732
+  },
+  "top5_importancia_nativa": [
+    {
+      "feature": "MQ8",
+      "tipo": "mq_cru",
+      "importancia": 0.22054039542869383
+    },
+    {
+      "feature": "Pres_kPa",
+      "tipo": "ambiente_confirmado",
+      "importancia": 0.17230889416419365
+    },
+    {
+      "feature": "MQ7",
+      "tipo": "mq_cru",
+      "importancia": 0.1335733373194623
+    },
+    {
+      "feature": "Temp_C",
+      "tipo": "ambiente_confirmado",
+      "importancia": 0.12986888085450368
+    },
+    {
+      "feature": "Soil_indice_0_1",
+      "tipo": "ambiente_confirmado",
+      "importancia": 0.11744231789560207
+    }
+  ],
+  "top5_importancia_permutacao": [
+    {
+      "feature": "Pres_kPa",
+      "tipo": "ambiente_confirmado",
+      "importancia_media": 0.06793212439733447,
+      "importancia_desvio": 0.0035425941316163654,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ8",
+      "tipo": "mq_cru",
+      "importancia_media": 0.020346391485434778,
+      "importancia_desvio": 0.0010235731893731821,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ7",
+      "tipo": "mq_cru",
+      "importancia_media": 0.016906613580385678,
+      "importancia_desvio": 0.0033034641248279786,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ138",
+      "tipo": "mq_cru",
+      "importancia_media": 0.01438088818845884,
+      "importancia_desvio": 0.0017077423489104597,
+      "amostra_teste_usada": 8000
+    },
+    {
+      "feature": "MQ3",
+      "tipo": "mq_cru",
+      "importancia_media": 0.010223111078928548,
+      "importancia_desvio": 0.0011591577471119707,
+      "amostra_teste_usada": 8000
+    }
+  ]
+}

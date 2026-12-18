@@ -1,0 +1,59 @@
+% Pacotes: booktabs e graphicx
+\paragraph{Ponderação das classes.}
+Em cada condição de solo e rodada da validação LOSO, os pesos foram calculados exclusivamente nos vasos de treino. Para a classe \(c\), aplicou-se \(w_c=(n_0+n_1)/(2n_c)\), em que \(n_0\) e \(n_1\) são as contagens de inoculados e controles no treinamento. Dessa forma, \(n_0w_0=n_1w_1=(n_0+n_1)/2\). As contagens foram as mesmas nos cenários com e sem temperatura. Extra Trees, Random Forest e MLP receberam pesos por leitura. No k-NN, o peso da classe foi combinado com o inverso da distância. Na TCN, a perda foi ponderada com base nas janelas de treinamento. O ensemble utilizou a média simples das probabilidades dos cinco modelos.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Pesos por leitura nas dez rodadas externas de cada condição. Os pesos são apresentados com seis casas decimais. A classe 0 corresponde ao grupo inoculado e a classe 1 ao controle.}
+\label{tab:pesos_n0}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}\toprule
+Solo & Vaso de teste & $n_0$ & $n_1$ & $w_0$ & $w_1$ \\ \midrule
+Seco & Inoculado 1 & 12980 & 18637 & 1,217912 & 0,848232 \\
+Seco & Inoculado 6 & 10765 & 18637 & 1,365629 & 0,788807 \\
+Seco & Inoculado 7 & 10901 & 18637 & 1,354830 & 0,792456 \\
+Seco & Inoculado 8 & 12970 & 18637 & 1,218466 & 0,847964 \\
+Seco & Inoculado 9 & 12936 & 18637 & 1,220354 & 0,847052 \\
+Seco & Controle 1 & 15138 & 14348 & 0,973907 & 1,027530 \\
+Seco & Controle 2 & 15138 & 16632 & 1,049346 & 0,955087 \\
+Seco & Controle 3 & 15138 & 14449 & 0,977243 & 1,023842 \\
+Seco & Controle 4 & 15138 & 14862 & 0,990884 & 1,009285 \\
+Seco & Controle 5 & 15138 & 14257 & 0,970901 & 1,030897 \\
+\midrule
+Úmido & Inoculado 1 & 9822 & 10967 & 1,058288 & 0,947798 \\
+Úmido & Inoculado 6 & 8384 & 10967 & 1,154043 & 0,882238 \\
+Úmido & Inoculado 7 & 8261 & 10967 & 1,163782 & 0,876630 \\
+Úmido & Inoculado 8 & 8477 & 10967 & 1,146868 & 0,886478 \\
+Úmido & Inoculado 9 & 9872 & 10967 & 1,055460 & 0,950078 \\
+Úmido & Controle 1 & 11204 & 8863 & 0,895528 & 1,132066 \\
+Úmido & Controle 2 & 11204 & 9177 & 0,909541 & 1,110439 \\
+Úmido & Controle 3 & 11204 & 9734 & 0,934398 & 1,075509 \\
+Úmido & Controle 4 & 11204 & 8081 & 0,860630 & 1,193231 \\
+Úmido & Controle 5 & 11204 & 8013 & 0,857596 & 1,199114 \\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Pesos por janela da TCN nas dez rodadas externas de cada condição. Os pesos são apresentados com seis casas decimais. A classe 0 corresponde ao grupo inoculado e a classe 1 ao controle.}
+\label{tab:pesos_janelas0}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}\toprule
+Solo & Vaso de teste & $n_0$ & $n_1$ & $w_0$ & $w_1$ \\ \midrule
+Seco & Inoculado 1 & 201 & 288 & 1,216418 & 0,848958 \\
+Seco & Inoculado 6 & 166 & 288 & 1,367470 & 0,788194 \\
+Seco & Inoculado 7 & 168 & 288 & 1,357143 & 0,791667 \\
+Seco & Inoculado 8 & 201 & 288 & 1,216418 & 0,848958 \\
+Seco & Inoculado 9 & 200 & 288 & 1,220000 & 0,847222 \\
+Seco & Controle 1 & 234 & 222 & 0,974359 & 1,027027 \\
+Seco & Controle 2 & 234 & 257 & 1,049145 & 0,955253 \\
+Seco & Controle 3 & 234 & 223 & 0,976496 & 1,024664 \\
+Seco & Controle 4 & 234 & 230 & 0,991453 & 1,008696 \\
+Seco & Controle 5 & 234 & 220 & 0,970085 & 1,031818 \\
+\midrule
+Úmido & Inoculado 1 & 149 & 168 & 1,063758 & 0,943452 \\
+Úmido & Inoculado 6 & 127 & 168 & 1,161417 & 0,877976 \\
+Úmido & Inoculado 7 & 125 & 168 & 1,172000 & 0,872024 \\
+Úmido & Inoculado 8 & 129 & 168 & 1,151163 & 0,883929 \\
+Úmido & Inoculado 9 & 150 & 168 & 1,060000 & 0,946429 \\
+Úmido & Controle 1 & 170 & 136 & 0,900000 & 1,125000 \\
+Úmido & Controle 2 & 170 & 141 & 0,914706 & 1,102837 \\
+Úmido & Controle 3 & 170 & 149 & 0,938235 & 1,070470 \\
+Úmido & Controle 4 & 170 & 123 & 0,861765 & 1,191057 \\
+Úmido & Controle 5 & 170 & 123 & 0,861765 & 1,191057 \\
+\bottomrule\end{tabular}}
+\end{table}

@@ -1,0 +1,15 @@
+Nested LOSO sobre as mesmas 52.486 leituras da tabela original.
+LOSO externo: um vaso em teste, nove em treino.
+LOSO interno: dos nove, um em validacao, oito em treino.
+Treino interno feito para cada candidato: ET, RF, TCN, MLP, k-NN e
+ensemble nos cenarios MQ e MQ+ambiente; ET tambem no ambiente isolado.
+Criterio de selecao: media da acuracia por leitura de cada vaso interno,
+calculada primeiro por classe de vasos e depois entre as duas classes.
+Em empate, foi mantida a primeira configuracao da lista predefinida.
+Depois da selecao, a previsao externa do candidato escolhido foi lida
+do arquivo LOSO original: aquele modelo ja fora ajustado apenas nos
+outros nove vasos. Sua previsao do vaso externo nao participou da
+selecao interna. Nenhum modelo foi selecionado pelo teste externo.
+A base de 52.486 foi balanceada antes dos folds e houve selecao previa
+de cinco coletas e cinco MQ com os mesmos dez vasos; a aninhada nao
+corrige essas decisoes anteriores. Interpretar como exploratoria.
